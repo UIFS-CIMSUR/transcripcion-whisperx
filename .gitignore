@@ -39,3 +39,6 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# Material de taller (local, no se publica)
+taller/

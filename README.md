@@ -12,7 +12,8 @@ Usa [WhisperX](https://github.com/m-bain/whisperx), que combina:
 
 1. Pide una ruta de origen: un archivo de audio o una carpeta (se buscan audios también en subcarpetas).
 2. Pide una carpeta de salida.
-3. Transcribe cada audio y guarda los resultados en varios formatos: `.txt`, `.srt`, `.vtt`, `.tsv` y `.json`, con etiquetas `SPEAKER_00`, `SPEAKER_01`, etc.
+3. Pregunta cuántos hablantes hay (opcional; ver [Número de hablantes](#número-de-hablantes)).
+4. Transcribe cada audio y guarda los resultados en varios formatos: `.txt`, `.srt`, `.vtt`, `.tsv` y `.json`, con etiquetas `SPEAKER_00`, `SPEAKER_01`, etc.
 
 Formatos admitidos: `.mp3 .wav .m4a .flac .ogg .aac .mp4 .mkv .webm .wma .opus`
 
@@ -60,6 +61,67 @@ python transcribir.py
 ```
 
 La primera ejecución descarga los modelos (unos 1.6 GB para `large-v3-turbo`).
+
+### Número de hablantes
+
+Después de la carpeta de salida, el script pregunta:
+
+```
+Cuantos hablantes hay? (numero exacto, rango como 2-4, o Enter si no sabes):
+```
+
+| Respuesta | Efecto |
+|-----------|--------|
+| `2` | Busca exactamente 2 hablantes. |
+| `2-4` | Busca entre 2 y 4 hablantes. |
+| *(Enter)* | El modelo decide cuántos hay. |
+
+Conviene indicarlo cuando **sabes cuántas personas hablan**, por ejemplo en una entrevista entre dos personas o en un panel con un número fijo de ponentes. Así se evita que una misma voz se parta en dos hablantes, o que dos voces parecidas se junten en una. Si no estás seguro, es mejor dar un rango o dejarlo vacío. La respuesta se aplica a todos los audios de esa ejecución, así que agrupa en una misma carpeta los audios con un número de hablantes similar.
+
+### Archivos de salida
+
+Por cada audio se generan cinco archivos con este nombre:
+
+```
+<nombre del audio> WhisperX <modelo>.<ext>
+```
+
+Por ejemplo, para `Entrevista 01.mp3` con el modelo por defecto:
+
+```
+Entrevista 01 WhisperX large-v3-turbo.txt
+Entrevista 01 WhisperX large-v3-turbo.srt
+Entrevista 01 WhisperX large-v3-turbo.vtt
+Entrevista 01 WhisperX large-v3-turbo.tsv
+Entrevista 01 WhisperX large-v3-turbo.json
+```
+
+Incluir el modelo en el nombre permite comparar transcripciones del mismo audio hechas con distintos modelos. Si ya existe un archivo con ese nombre, no se sobrescribe: se guarda como `… (2).srt`, `… (3).srt`, etc., y se avisa en la consola.
+
+### Registro de cada ejecución
+
+En la misma carpeta de salida se crea un archivo de control por ejecución:
+
+```
+Registro WhisperX 2026-12-08 15-30-12.txt
+```
+
+Contiene:
+
+- **Datos generales**: fecha y hora de inicio, modelo, hilos, lote, número de hablantes indicado, versiones, carpeta de origen y lista de audios con su tamaño.
+- **Por cada audio**: hora de inicio y fin, duración del audio, tiempo de proceso, resultado (OK o ERROR), número de segmentos, **hablantes identificados con su tiempo de habla** y nombres de los archivos generados.
+- **Todos los mensajes, avisos y errores de WhisperX**, marcados con `|` al inicio de la línea.
+- **Resumen final**: estado (`COMPLETADO`, `INTERRUMPIDO POR EL USUARIO` o `ERROR INESPERADO`), audios completados, con error y sin procesar, y duración total.
+
+El registro se escribe en disco a medida que avanza el proceso. Si la ventana se cierra por accidente, queda guardado todo lo ocurrido hasta ese momento; si falta el bloque de resumen final, significa que la ejecución no terminó.
+
+Al terminar, la ventana ya no se cierra con cualquier tecla: hay que presionar **Enter**.
+
+> **Consejo para consolidar en Pinpoint:** usa el archivo `.srt`, no solo el `.txt`. El `.srt` conserva las marcas de tiempo y el hablante de cada segmento, lo que permite ubicar cada fragmento en el audio original.
+
+### Idioma
+
+El idioma está fijo en **español**. Los pasajes en otras lenguas (tsotsil, tseltal, tojolabal, etc.) saldrán mal transcritos o traducidos de forma aproximada, y **deben revisarse a mano**.
 
 ## Configuración opcional (`.env`)
 

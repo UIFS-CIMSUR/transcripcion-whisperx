@@ -8,4 +8,4 @@ if not defined PY if exist "%~dp0.venv\Scripts\python.exe" set "PY=%~dp0.venv\Sc
 if not defined PY set "PY=python"
 "%PY%" "%~dp0transcribir.py"
 echo.
-pause
+set /p "_=Presiona Enter para cerrar esta ventana..."
