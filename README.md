@@ -20,7 +20,7 @@ Formatos admitidos: `.mp3 .wav .m4a .flac .ogg .aac .mp4 .mkv .webm .wma .opus`
 ## Requisitos
 
 - Windows 10/11 (el script de Python también funciona en Linux/macOS).
-- Python 3.10 o superior (probado con 3.13).
+- Python **3.10 a 3.13** (probado con 3.13). WhisperX 3.8.6 no funciona con Python 3.14.
 - [FFmpeg](https://ffmpeg.org/) disponible en el `PATH` (en Windows: `winget install Gyan.FFmpeg`).
 - Alrededor de 16 GB de RAM para `large-v3-turbo` (ver [Solución de problemas](#solución-de-problemas)).
 - Una cuenta gratuita de [HuggingFace](https://huggingface.co).
