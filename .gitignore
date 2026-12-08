@@ -1,0 +1,41 @@
+# Secretos: nunca subir
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*-env/
+
+# Respaldos y temporales
+*.bak
+*.tmp
+
+# Audios y transcripciones (pueden contener informacion sensible)
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg
+*.aac
+*.mp4
+*.mkv
+*.webm
+*.wma
+*.opus
+*.srt
+*.vtt
+*.tsv
+*.json
+*.txt
+!requirements.txt
+
+# Sistema / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
