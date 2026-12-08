@@ -150,6 +150,20 @@ Solo con procesador, una hora de audio puede tardar **entre 1 y 2 horas** con `l
 
 Todo el procesamiento ocurre en tu equipo; los audios no se envían a ningún servicio. Internet solo se usa para descargar los modelos la primera vez. El `.gitignore` excluye audios y transcripciones para evitar subirlos por accidente.
 
+## Autoría
+
+**Dr. Nicolás Vargas Ramírez**<br>
+Técnico Académico Asociado C | SNII 1<br>
+Coordinador de la Unidad de Información de la Frontera Sur (UIFS)<br>
+Centro de Investigaciones Multidisciplinarias sobre Chiapas y la Frontera Sur (CIMSUR)<br>
+Universidad Nacional Autónoma de México (UNAM)
+
+- Correo electrónico: nicovargas@unam.mx
+- Página web: https://www.cimsur.unam.mx/
+- ResearchGate: https://www.researchgate.net/profile/Nicolas-Vargas-Ramirez
+- Teléfono: (+52) 967 678 2891 ext. 134
+- Dirección: María Adelina Flores # 34-A, Barrio de Guadalupe, C.P. 29230, San Cristóbal de Las Casas, Chiapas, México
+
 ## Licencia
 
 Ver [LICENSE](LICENSE). WhisperX, faster-whisper y pyannote tienen sus propias licencias, y los modelos de pyannote requieren aceptar sus condiciones de uso en HuggingFace.
